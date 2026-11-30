@@ -1,16 +1,479 @@
-<!doctype html>
+Aquí tienes el código completo de `guaicaipuro_tierra_de_gracia_v6.html` listo para copiar y pegar:
+
+```html
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Guaicaipuro Tierra de Gracia - Plan de Gobierno Municipal</title>
-    <meta name="description" content="Aplicación interactiva del plan de gobierno municipal para Guaicaipuro, basado en principios liberales de libertad, democracia y prosperidad." />
-    <meta property="og:title" content="Guaicaipuro Tierra de Gracia - Plan de Gobierno Municipal" />
-    <meta property="og:description" content="Plan de Gobierno Municipal para Guaicaipuro (2025-2029) con los 6 ejes de desarrollo, 12 despachos municipales y las 7 parroquias fortalecidas." />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇻🇪</text></svg>" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guaicaipuro Tierra de Gracia · Plan de Gobierno Municipal V6</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-show { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Barra superior -->
+  <header class="bg-[#0B2545] text-white sticky top-0 z-30 shadow-md no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-[#0082B4] flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0">
+          V6
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-sky-300 font-semibold">Vente Venezuela · Guaicaipuro</p>
+          <h1 class="text-base sm:text-lg font-extrabold leading-tight">Guaicaipuro Tierra de Gracia (2027–2031)</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-print" type="button" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          Imprimir / PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación por pestañas -->
+    <nav class="bg-[#071A33] border-t border-white/10">
+      <div class="max-w-6xl mx-auto px-4 flex overflow-x-auto gap-1" id="nav-tabs">
+        <button type="button" data-tab="pilares" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-[#0082B4] text-white">
+          4 Pilares Nacionales
+        </button>
+        <button type="button" data-tab="reforma" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-300 hover:text-white">
+          Reforma, IA y Empleados
+        </button>
+        <button type="button" data-tab="parroquias" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-300 hover:text-white">
+          7 Parroquias en Acción
+        </button>
+        <button type="button" data-tab="comparativa" class="tab-btn px-4 py-2.5 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-slate-300 hover:text-white">
+          Alineación V5 → V6
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero compacto -->
+  <section class="bg-gradient-to-br from-[#0B2545] via-[#10345F] to-[#0082B4] text-white">
+    <div class="max-w-6xl mx-auto px-4 py-7 sm:py-9 grid md:grid-cols-3 gap-6 items-center">
+      <div class="md:col-span-2 space-y-2">
+        <span class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-sky-200 text-xs font-bold uppercase tracking-wider">
+          Versión Maestra V6 · Alineada al Lanzamiento Nacional (30-Nov-2026)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">
+          Hacia un municipio de propietarios, emprendedores y ciudadanos libres
+        </h2>
+        <p class="text-sm sm:text-base text-slate-200 max-w-2xl">
+          Traducción municipal íntegra del programa <strong>Venezuela Tierra de Gracia</strong>: seguridad ciudadana y jurídica, economía abierta, servicios vía APP, gobierno digital con IA y protección social sin clientelismo en las 7 parroquias.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="text-2xl font-extrabold">4</div>
+          <div class="text-xs text-sky-200">Pilares Nacionales</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="text-2xl font-extrabold">7</div>
+          <div class="text-xs text-sky-200">Parroquias Activas</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="text-2xl font-extrabold">5</div>
+          <div class="text-xs text-sky-200">Direcciones Clave</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15">
+          <div class="text-2xl font-extrabold">100%</div>
+          <div class="text-xs text-sky-200">Gasto + Resultado Web</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido principal -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- TAB 1: 4 PILARES -->
+    <section id="tab-pilares" class="tab-panel space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-lg font-extrabold text-[#0B2545] mb-3">I. Principios Doctrinarios Fundamentales</h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3" id="principios-grid"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-xl font-extrabold text-[#0B2545]">II. Los 4 Pilares de Venezuela Tierra de Gracia en Guaicaipuro</h3>
+          <p class="text-sm text-slate-600">Selecciona un pilar para filtrar o inspeccionar sus programas operativos.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="pilar-filters">
+          <button type="button" data-pilar="all" class="pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0B2545] text-white">Todos (4)</button>
+          <button type="button" data-pilar="1" class="pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">1. Vivir Tranquilos</button>
+          <button type="button" data-pilar="2" class="pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">2. Prosperar</button>
+          <button type="button" data-pilar="3" class="pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">3. Que Funcione</button>
+          <button type="button" data-pilar="4" class="pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">4. Cuidar Familias</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4" id="pilares-grid"></div>
+    </section>
+
+    <!-- TAB 2: REFORMA, IA Y EMPLEADOS -->
+    <section id="tab-reforma" class="tab-panel hidden space-y-6">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-sky-100 text-[#0B2545] text-xs font-bold">Gobierno Digital + IA</span>
+          <h3 class="text-lg font-extrabold text-[#0B2545]">Modernización Institucional sin Alcabalas</h3>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>100% Trámites Digitales con IA:</strong> Automatización de solvencias, permisos y atención ciudadana en la Ventanilla Única Digital.</li>
+            <li><strong>Sistema de Apertura Rápida de Empresas (SARE):</strong> Constitución y licencias municipales en tiempo récord para emprendedores.</li>
+            <li><strong>Portal de Datos Abiertos (Gasto + Resultado):</strong> Publicación web en tiempo real de cada bolívar ejecutado, licitación y resultado medible.</li>
+            <li><strong>Autonomía Parroquial:</strong> Consejos Parroquiales de Gestión y Presupuesto Participativo Liberal ligado a recaudación y urgencias reales.</li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs font-bold">Transición y Reencuentro</span>
+          <h3 class="text-lg font-extrabold text-[#0B2545]">Empleados Públicos y Ventanilla de Retorno</h3>
+          <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+            <li><strong>Continuidad Laboral Garantizada:</strong> Los empleados públicos municipales en funciones legítimas conservarán su estabilidad y nunca más recibirán órdenes partidistas.</li>
+            <li><strong>Salarización Progresiva:</strong> Eliminación de bonos discrecionales para devolver valor al salario real y prestaciones.</li>
+            <li><strong>Capacitación Tecnológica:</strong> Formación en herramientas digitales e IA para elevar la eficiencia del servidor público.</li>
+            <li><strong>Ventanilla Municipal de Retorno:</strong> Asistencia ágil para homologación de documentos, reinserción laboral y cupos escolares de familias que regresan del exterior.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+        <h3 class="text-lg font-extrabold text-[#0B2545] mb-3">Las 5 Direcciones Estratégicas Municipales</h3>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#0B2545] text-white">
+              <th class="p-3 rounded-tl-lg">Dirección</th>
+              <th class="p-3">Función Principal</th>
+              <th class="p-3 rounded-tr-lg">Meta Clave V6</th>
+            </tr>
+          </thead>
+          <tbody id="direcciones-body" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: 7 PARROQUIAS -->
+    <section id="tab-parroquias" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="flex flex-wrap gap-1.5" id="parroquia-pills"></div>
+        <input id="parroquia-search" type="search" placeholder="Buscar propuesta o sector..." class="px-3 py-2 border border-slate-300 rounded-lg text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-[#0082B4]">
+      </div>
+      <div class="grid md:grid-cols-2 gap-4" id="parroquias-grid"></div>
+    </section>
+
+    <!-- TAB 4: COMPARATIVA V5 -> V6 -->
+    <section id="tab-comparativa" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-lg font-extrabold text-[#0B2545] mb-1">Ajustes Incorporados en la Versión V6</h3>
+        <p class="text-sm text-slate-600 mb-4">Cierre de brechas detectadas tras el lanzamiento nacional de Venezuela Tierra de Gracia (30-Nov-2026).</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#0B2545] text-white">
+                <th class="p-3 rounded-tl-lg">Área</th>
+                <th class="p-3">Versión V5 Anterior</th>
+                <th class="p-3 rounded-tr-lg">Actualización V6 (Alineada)</th>
+              </tr>
+            </thead>
+            <tbody id="comparativa-body" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-[#0B2545] text-slate-300 text-xs py-4 px-4 mt-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+      <span>Plan Integral de Gestión Municipal · Guaicaipuro Tierra de Gracia (Versión V6)</span>
+      <span>Coordinación Municipal · Vente Venezuela Guaicaipuro (Miranda)</span>
+    </div>
+  </footer>
+
+  <script>
+    const PRINCIPIOS = [
+      { titulo: "Libertad Individual", desc: "El ciudadano es el centro de la acción pública; el poder es temporal, nunca un privilegio." },
+      { titulo: "Propiedad Privada", desc: "Garantía absoluta, catastro moderno y seguridad jurídica para atraer inversión." },
+      { titulo: "Estado Subsidiario", desc: "El municipio actúa solo donde el vecino no llega, sirviendo al ciudadano y nunca al revés." },
+      { titulo: "Federalización Real", desc: "Autonomía normativa, competencias efectivas y recursos locales para cada parroquia." },
+      { titulo: "Libre Mercado", desc: "Licitaciones abiertas, cero discrecionalidad y mérito como motor de progreso." }
+    ];
+
+    const PILARES = [
+      {
+        id: "1",
+        badge: "Pilar 1 · Seguridad y Justicia",
+        titulo: "Vivir Tranquilos",
+        color: "border-t-[#0B2545]",
+        resumen: "Recuperar la calle y proteger la vida, la familia y la propiedad privada con fuerzas civiles profesionales.",
+        items: [
+          "Policía Municipal bajo control civil y ascenso por mérito, integrada con vigilancia tecnológica.",
+          "Fortalecimiento operativo y salarial de Bomberos y Protección Civil de Guaicaipuro.",
+          "Rescate e iluminación de espacios públicos como eje de prevención del delito.",
+          "Seguridad jurídica local: modernización del catastro y regularización de titularidad de tierras."
+        ]
+      },
+      {
+        id: "2",
+        badge: "Pilar 2 · Economía y Empleo",
+        titulo: "Prosperar con Nuestro Trabajo",
+        color: "border-t-[#0082B4]",
+        resumen: "Convertir a Guaicaipuro en el entorno más atractivo de los Altos Mirandinos para invertir, producir y emprender.",
+        items: [
+          "Reducción del 'costo Guaicaipuro': reforma tributaria local y simplificación de tasas.",
+          "Sistema de Apertura Rápida de Empresas (SARE) con cero alcabalas burocráticas.",
+          "Licitaciones públicas competitivas y abiertas con transparencia contractual total.",
+          "Plan de transición laboral y salarización progresiva para empleados públicos municipales."
+        ]
+      },
+      {
+        id: "3",
+        badge: "Pilar 3 · Servicios e Infraestructura",
+        titulo: "Que Guaicaipuro Funcione",
+        color: "border-t-teal-600",
+        resumen: "Servicios públicos continuos (agua, luz, gas, vialidad e internet) mediante APP y talento técnico local.",
+        items: [
+          "Alianzas Público-Privadas (APP) para agua, aseo, alumbrado, mercados y vialidad agrícola.",
+          "Subsidios directos y temporales focalizados solo en familias de menores ingresos.",
+          "Despliegue de internet de alta velocidad en escuelas, ambulatorios y cascos rurales.",
+          "Coordinación para redes de gas por tubería en Los Teques y mesas técnicas con universidades y gremios."
+        ]
+      },
+      {
+        id: "4",
+        badge: "Pilar 4 · Social, Educación y Salud",
+        titulo: "Cuidar a Nuestras Familias",
+        color: "border-t-amber-600",
+        resumen: "Erradicar el clientelismo de bolsas y bonos para proteger la nutrición, la educación y la salud con dignidad.",
+        items: [
+          "Registro Único Municipal de Beneficiarios transparente y auditable (cero bolsas CLAP ni chantaje).",
+          "Red Municipal de Cuidados: guarderías y centros de día para liberar a madres trabajadoras.",
+          "Educación ('Todos los niños a aprender'): rehabilitación escolar, vouchers y PAE con agro local.",
+          "Salud y Emergencia Nutricional: programa Primeros 1.000 Días, rescate de ambulatorios y vacunación."
+        ]
+      }
+    ];
+
+    const DIRECCIONES = [
+      ["Administración y Finanzas", "Gestión fiscal responsable, austeridad y transparencia presupuestaria", "Presupuesto Base Cero, deuda técnica cero y portal web de Gasto + Resultado."],
+      ["Seguridad Ciudadana", "Protección de la vida, la propiedad y cultura de prevención", "Policía de Proximidad por mérito, rescate de espacios y refuerzo a Bomberos/PC."],
+      ["Servicios Públicos e Infraestructura", "Gestión vía mercado, concesiones y Alianzas Público-Privadas", "100% cobertura de agua, aseo, alumbrado, vialidad y conectividad parroquial."],
+      ["Desarrollo Económico", "Atracción de inversiones, empleo y simplificación tributaria", "Implementación del SARE, ventanilla digital con IA y reducción del costo local."],
+      ["Desarrollo Social, Educación y Salud", "Protección social sin clientelismo, nutrición y escuelas", "Registro Único, Red de Cuidados, PAE local y Plan Primeros 1.000 Días."]
+    ];
+
+    const PARROQUIAS = [
+      {
+        nombre: "Los Teques",
+        lema: "Capital de la Innovación y Servicios",
+        ejes: [
+          "Reordenamiento del Casco Central con zonificación ágil para comercios, oficinas y co-working.",
+          "Incentivos verdes (descuentos tributarios) para edificios y comercios con energía solar y reciclaje.",
+          "Despliegue prioritario de gasificación por tubería y conectividad digital en ejes urbanos."
+        ]
+      },
+      {
+        nombre: "San Pedro de los Altos",
+        lema: "Identidad, Agro y Desarrollo Sustentable",
+        ejes: [
+          "Turismo histórico y gastronómico, recuperación patrimonial y ferias productivas.",
+          "Rehabilitación vial y sistemas de riego para fortalecer la producción agrícola y floricultora."
+        ]
+      },
+      {
+        nombre: "Paracotos",
+        lema: "Paracotos 360: Autogestión y Bienestar",
+        ejes: [
+          "Empoderamiento comunitario para la administración de espacios deportivos y recreativos.",
+          "Núcleos de salud primaria en alianza con el sector privado y refuerzo de patrullaje en parcelamientos."
+        ]
+      },
+      {
+        nombre: "El Jarillo",
+        lema: "Restauración Vial y Potencia Turística",
+        ejes: [
+          "Recuperación urgente de la red vial agrícola y turística (eje hacia el embalse de Agua Fría).",
+          "Incentivos fiscales para turismo de montaña y unidad especializada contra el delito rural."
+        ]
+      },
+      {
+        nombre: "Altagracia de la Montaña",
+        lema: "Conectividad Rural, Educación y Agro",
+        ejes: [
+          "Reactivación de rutas de transporte escolar y plan maestro para escuelas y ambulatorios rurales.",
+          "Asistencia técnica de mercado para pequeños productores y abastecimiento directo al PAE."
+        ]
+      },
+      {
+        nombre: "Cecilio Acosta",
+        lema: "San Diego: Corredor Residencial y Servicios",
+        ejes: [
+          "Blindaje de seguridad vecinal y protección de zonas residenciales y rurales del eje este.",
+          "APP para optimización de agua potable, alumbrado público y conectividad digital."
+        ]
+      },
+      {
+        nombre: "Tácata",
+        lema: "Integración Vial, Seguridad y Salud Primaria",
+        ejes: [
+          "Recuperación de vías agrícolas hacia los Valles del Tuy y seguridad contra el delito agropecuario.",
+          "Dotación del ambulatorio parroquial con foco en Primeros 1.000 Días y conectividad escolar."
+        ]
+      }
+    ];
+
+    const COMPARATIVA = [
+      ["Pilar 4 (Social, Educación y Salud)", "Solo mencionaba vouchers de salud primaria y apoyo al mérito docente.", "Incorpora Registro Único de Beneficiarios, Red Municipal de Cuidados, PAE con agro local, 'Todos los niños a aprender' y Plan Primeros 1.000 Días."],
+      ["Trabajadores Municipales", "No contemplaba un plan de transición para el personal actual.", "Garantiza continuidad laboral en funciones legítimas, capacitación tecnológica y salarización progresiva eliminando bonos."],
+      ["Gobierno Digital y Transparencia", "Ventanilla Única Digital y Portal de Datos Abiertos general.", "Suma Inteligencia Artificial en trámites/auditoría y exigencia web de publicar costo + resultado medible por obra."],
+      ["Servicios e Infraestructura", "APP para agua, aseo, alumbrado y vialidad agrícola.", "Agrega internet parroquial, gas por tubería en Los Teques, subsidios focalizados y mesas técnicas con universidades y gremios."],
+      ["Cobertura Territorial y Retorno", "Detallaba 5 parroquias (faltaban Cecilio Acosta y Tácata).", "Incluye planes completos para las 7 parroquias y crea la Ventanilla Municipal de Retorno para familias que regresan."]
+    ];
+
+    let activeTab = "pilares";
+    let activePilar = "all";
+    let activeParroquia = "Todas";
+
+    function renderPrincipios() {
+      const el = document.getElementById("principios-grid");
+      el.innerHTML = PRINCIPIOS.map(p => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <h4 class="font-bold text-sm text-[#0B2545] mb-1">${p.titulo}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed">${p.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function renderPilares() {
+      const list = activePilar === "all" ? PILARES : PILARES.filter(p => p.id === activePilar);
+      const grid = document.getElementById("pilares-grid");
+      grid.innerHTML = list.map(p => `
+        <article class="bg-white rounded-2xl border border-slate-200 border-t-4 ${p.color} p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#0082B4]">${p.badge}</span>
+            <h4 class="text-xl font-extrabold text-[#0B2545] mt-1 mb-2">${p.titulo}</h4>
+            <p class="text-sm text-slate-600 mb-3">${p.resumen}</p>
+            <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+              ${p.items.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderDirecciones() {
+      document.getElementById("direcciones-body").innerHTML = DIRECCIONES.map(([d, f, m], idx) => `
+        <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"}">
+          <td class="p-3 font-bold text-[#0B2545]">${d}</td>
+          <td class="p-3 text-slate-700">${f}</td>
+          <td class="p-3 text-slate-700">${m}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderParroquiaPills() {
+      const names = ["Todas", ...PARROQUIAS.map(p => p.nombre)];
+      const wrap = document.getElementById("parroquia-pills");
+      wrap.innerHTML = names.map(n => `
+        <button type="button" data-pq="${n}" class="pq-pill px-3 py-1.5 rounded-lg text-xs font-bold transition ${n === activeParroquia ? "bg-[#0B2545] text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}">
+          ${n}
+        </button>
+      `).join("");
+      wrap.querySelectorAll(".pq-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeParroquia = btn.dataset.pq;
+          renderParroquiaPills();
+          renderParroquias();
+        });
+      });
+    }
+
+    function renderParroquias() {
+      const q = document.getElementById("parroquia-search").value.trim().toLowerCase();
+      const filtered = PARROQUIAS.filter(p => {
+        const matchName = activeParroquia === "Todas" || p.nombre === activeParroquia;
+        const matchQuery = !q || p.nombre.toLowerCase().includes(q) || p.lema.toLowerCase().includes(q) || p.ejes.some(e => e.toLowerCase().includes(q));
+        return matchName && matchQuery;
+      });
+      const grid = document.getElementById("parroquias-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">No se encontraron propuestas para "${q}".</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(p => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h4 class="text-lg font-extrabold text-[#0B2545]">${p.nombre}</h4>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#0082B4] text-xs font-bold">Parroquia</span>
+          </div>
+          <p class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">${p.lema}</p>
+          <ul class="space-y-1.5 text-sm text-slate-700 list-disc pl-5">
+            ${p.ejes.map(e => `<li>${e}</li>`).join("")}
+          </ul>
+        </article>
+      `).join("");
+    }
+
+    function renderComparativa() {
+      document.getElementById("comparativa-body").innerHTML = COMPARATIVA.map(([a, v5, v6], idx) => `
+        <tr class="${idx % 2 === 1 ? "bg-slate-50" : "bg-white"}">
+          <td class="p-3 font-bold text-[#0B2545]">${a}</td>
+          <td class="p-3 text-slate-500">${v5}</td>
+          <td class="p-3 text-emerald-900 font-medium">${v6}</td>
+        </tr>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("hidden", p.id !== `tab-${tab}`);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        const isOn = b.dataset.tab === tab;
+        b.classList.toggle("border-[#0082B4]", isOn);
+        b.classList.toggle("text-white", isOn);
+        b.classList.toggle("border-transparent", !isOn);
+        b.classList.toggle("text-slate-300", !isOn);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".pilar-filter").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePilar = btn.dataset.pilar;
+        document.querySelectorAll(".pilar-filter").forEach(b => {
+          const on = b.dataset.pilar === activePilar;
+          b.className = `pilar-filter px-3 py-1.5 rounded-lg text-xs font-bold ${on ? "bg-[#0B2545] text-white" : "bg-white border border-slate-300 text-slate-700 hover:bg-slate-100"}`;
+        });
+        renderPilares();
+      });
+    });
+
+    document.getElementById("parroquia-search").addEventListener("input", renderParroquias);
+    document.getElementById("btn-print").addEventListener("click", () => window.print());
+
+    renderPrincipios();
+    renderPilares();
+    renderDirecciones();
+    renderParroquiaPills();
+    renderParroquias();
+    renderComparativa();
+  </script>
+</body>
 </html>
+
+```
